@@ -1,9 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { readFile, mkdtemp, writeFile, mkdir, rm } from 'node:fs/promises'
 import { join } from 'node:path'
+import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
-import { extractSkillFields } from '../index.js'
+import { extractSkillFields, scanSkillDir } from '../index.js'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const SKILL_FILE = join(ROOT, 'skills', 'dsh-plugin-safe-install', 'SKILL.md')
@@ -37,4 +38,36 @@ test('frontmatter parser handles quoted scalars and bool flags', () => {
   assert.equal(fields.name, 'my-skill')
   assert.equal(fields.description, 'a quoted description')
   assert.equal(fields.invocation.modelInvocable, false)
+})
+
+test('scanSkillDir finds bundle and flat layouts, skips invalid ones', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'skill-scan-'))
+  try {
+    // bundle layout: <name>/SKILL.md
+    await mkdir(join(dir, 'alpha'))
+    await writeFile(
+      join(dir, 'alpha', 'SKILL.md'),
+      '---\nname: alpha\ndescription: "alpha skill"\n---\nbody alpha',
+      'utf8',
+    )
+    // flat layout: <name>.md
+    await writeFile(join(dir, 'beta.md'), '---\nname: beta\ndescription: "beta skill"\n---\nbody beta', 'utf8')
+    // invalid: no frontmatter -> skipped
+    await writeFile(join(dir, 'garbage.md'), 'no frontmatter here', 'utf8')
+    // invalid: missing description -> skipped
+    await mkdir(join(dir, 'broken'))
+    await writeFile(join(dir, 'broken', 'SKILL.md'), '---\nname: broken\n---\nbody', 'utf8')
+
+    const found = await scanSkillDir(dir)
+    assert.deepEqual(found.map((c) => c.name).sort(), ['alpha', 'beta'])
+    assert.ok(found.every((c) => c.provider === 'dsh-plugin-safe-install'))
+    assert.ok(found.every((c) => c.source === 'bundle'))
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+})
+
+test('scanSkillDir tolerates missing directories', async () => {
+  const found = await scanSkillDir(join(tmpdir(), 'does-not-exist-' + Date.now()))
+  assert.deepEqual(found, [])
 })
