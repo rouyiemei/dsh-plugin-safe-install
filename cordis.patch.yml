@@ -1,6 +1,12 @@
 # dsh-plugin-safe-install bundle layer: applied automatically when the package
-# is installed (package.json declares dsh.bundle.patch). Registers the plugin
-# instance that serves the bundled skill through the ctx.skills provider API.
+# is installed (package.json declares dsh.bundle.patch), so `dsh plugin add
+# github:rouyiemei/dsh-plugin-safe-install` wires everything up with no manual
+# cordis.patch.yml edits. Registers the plugin instance that serves the bundled
+# skill through the ctx.skills provider API (see index.js).
+#
+# Layer precedence: later layers (the profile's own cordis.patch.yml,
+# --patch overlays) override these rows by id, matching standard DSH bundle
+# semantics.
 
 - insert:
     - id: dsh-plugin-safe-install
