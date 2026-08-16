@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "DSH (DeepSeek Harness) plugin that bundles the battle-tested 'safe plugin installation' skill: audit candidates, install one at a time, verify through five levels, and uninstall cleanly. Built from a real beginner's painful install journey.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rouyiemei/dsh-plugin-safe-install.git"
+  },
+  "homepage": "https://github.com/rouyiemei/dsh-plugin-safe-install",
+  "bugs": {
+    "url": "https://github.com/rouyiemei/dsh-plugin-safe-install/issues"
+  },
   "type": "module",
   "main": "index.js",
   "exports": {
