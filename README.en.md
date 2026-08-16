@@ -1,5 +1,10 @@
 # dsh-plugin-safe-install
 
+![License](https://img.shields.io/github/license/rouyiemei/dsh-plugin-safe-install)
+![Stars](https://img.shields.io/github/stars/rouyiemei/dsh-plugin-safe-install)
+![Repo size](https://img.shields.io/github/repo-size/rouyiemei/dsh-plugin-safe-install)
+![Platform](https://img.shields.io/badge/platform-DeepSeek%20Harness-4f7cff)
+
 > **A DeepSeek Harness (DSH) plugin** that bundles the complete "safe plugin installation for beginners" workflow as a built-in skill. Install and go — zero dependencies, zero network access, zero lifecycle scripts.
 >
 > English | [中文](README.md)
