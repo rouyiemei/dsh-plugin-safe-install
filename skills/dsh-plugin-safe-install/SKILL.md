@@ -1,6 +1,6 @@
 ---
 name: dsh-plugin-safe-install
-description: 在 DeepSeek Harness（DSH）中安全安装/测试/卸载插件时使用：候选审计、逐个安装、五级验证、干净卸载的完整流程。Use when safely installing/testing/uninstalling DeepSeek Harness (DSH) plugins: candidate audit, one-by-one installation, five-level verification, clean uninstall.
+description: "在 DeepSeek Harness（DSH）中安全安装/测试/卸载插件时使用：候选审计、逐个安装、五级验证、干净卸载的完整流程。Use when safely installing/testing/uninstalling DeepSeek Harness (DSH) plugins: candidate audit, one-by-one installation, five-level verification, clean uninstall."
 whenToUse: 用户要求安装、更新、卸载 DeepSeek Harness 插件，或要求评估插件安全性/排查插件导致的启动问题时。When the user asks to install, update, or uninstall a DSH plugin, or to assess plugin safety / troubleshoot startup problems caused by plugins.
 ---
 
