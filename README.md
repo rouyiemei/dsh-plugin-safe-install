@@ -1,5 +1,10 @@
 # dsh-plugin-safe-install
 
+![License](https://img.shields.io/github/license/rouyiemei/dsh-plugin-safe-install)
+![Stars](https://img.shields.io/github/stars/rouyiemei/dsh-plugin-safe-install)
+![Repo size](https://img.shields.io/github/repo-size/rouyiemei/dsh-plugin-safe-install)
+![Platform](https://img.shields.io/badge/platform-DeepSeek%20Harness-4f7cff)
+
 > **一个 DeepSeek Harness (DSH) 插件**：把「小白安全安装 DSH 插件」的完整流程打包成内置技能（skill），安装即用，零依赖、零网络、零生命周期脚本。
 >
 > [English](README.en.md) | 中文
