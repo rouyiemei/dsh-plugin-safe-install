@@ -14,9 +14,13 @@ test('bundled SKILL.md parses with valid frontmatter', async () => {
   assert.ok(fields, 'SKILL.md frontmatter must parse')
   assert.equal(fields.name, 'dsh-plugin-safe-install')
   assert.ok(fields.description.length > 0, 'description must be present')
+  assert.ok(/[\u4e00-\u9fff]/.test(fields.description), 'description should include Chinese')
+  assert.ok(/[A-Za-z]/.test(fields.description), 'description should include English')
   assert.equal(fields.invocation.modelInvocable, true)
   assert.equal(fields.invocation.userInvocable, true)
   assert.ok(fields.body.length > 500, 'skill body must be substantial')
+  assert.ok(fields.body.includes('五级验证'), 'body must include Chinese content')
+  assert.ok(fields.body.includes('Five-Level'), 'body must include English content')
 })
 
 test('frontmatter parser rejects invalid skills', () => {

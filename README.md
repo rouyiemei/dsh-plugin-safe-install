@@ -2,7 +2,7 @@
 
 > **一个 DeepSeek Harness (DSH) 插件**：把「小白安全安装 DSH 插件」的完整流程打包成内置技能（skill），安装即用，零依赖、零网络、零生命周期脚本。
 >
-> **A DeepSeek Harness (DSH) plugin** that bundles a battle-tested "safe plugin installation" workflow as a built-in skill. Zero dependencies, no lifecycle scripts, no network access.
+> [English](README.en.md) | 中文
 
 ---
 
@@ -75,9 +75,10 @@ dsh-plugin-safe-install/
 ├── index.js              # 插件入口：把 skills/ 目录注册为技能提供者（零依赖）
 ├── skills/
 │   └── dsh-plugin-safe-install/
-│       └── SKILL.md      # 技能本体：六阶段安全安装流程 + 验证清单
+│       └── SKILL.md      # 技能本体：六阶段安全安装流程 + 验证清单（中英双语）
 ├── LICENSE               # MIT
-└── README.md             # 本文件
+├── README.md             # 中文说明
+└── README.en.md          # English readme
 ```
 
 ## 安全说明
