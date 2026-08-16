@@ -58,17 +58,8 @@ function extractSkillFields(text) {
   }
 }
 
-/** Scan one SKILL.md file into a provider candidate (bundle layout). */
-async function scanSkillFile(file, dir, signal) {
-  signal?.throwIfAborted()
-  let text
-  try {
-    text = await readFile(file, 'utf8')
-  } catch {
-    return null
-  }
-  const fields = extractSkillFields(text)
-  if (fields === null) return null
+/** Build the provider candidate object shared by list() and get(). */
+function toCandidate(fields, file, dir, content) {
   return {
     name: fields.name,
     description: fields.description,
@@ -80,7 +71,22 @@ async function scanSkillFile(file, dir, signal) {
     resourceBase: { kind: 'directory', path: dir },
     path: file,
     locator: { file, dir },
+    ...(content !== undefined ? { content } : {}),
   }
+}
+
+/** Scan one SKILL.md file into a provider candidate (bundle layout). */
+async function scanSkillFile(file, dir, signal) {
+  signal?.throwIfAborted()
+  let text
+  try {
+    text = await readFile(file, 'utf8')
+  } catch {
+    return null
+  }
+  const fields = extractSkillFields(text)
+  if (fields === null) return null
+  return toCandidate(fields, file, dir)
 }
 
 /** Scan a skills root for `<name>/SKILL.md` bundles and `<name>.md` files. */
@@ -123,20 +129,10 @@ export function apply(ctx) {
       }
       const fields = extractSkillFields(text)
       if (fields === null) return undefined
-      return {
-        name: fields.name,
-        description: fields.description,
-        ...(fields.whenToUse !== undefined ? { whenToUse: fields.whenToUse } : {}),
-        invocation: fields.invocation,
-        source: 'bundle',
-        provider: 'dsh-plugin-safe-install',
-        resourceBase: { kind: 'directory', path: candidate.locator.dir },
-        path: candidate.locator.file,
-        content: fields.body,
-      }
+      return toCandidate(fields, candidate.locator.file, candidate.locator.dir, fields.body)
     },
   }))
 }
 
 // Exported for tests.
-export { extractSkillFields }
+export { extractSkillFields, scanSkillDir }
