@@ -1,0 +1,7 @@
+# dsh-plugin-safe-install bundle layer: applied automatically when the package
+# is installed (package.json declares dsh.bundle.patch). Registers the plugin
+# instance that serves the bundled skill through the ctx.skills provider API.
+
+- insert:
+    - id: dsh-plugin-safe-install
+      name: dsh-plugin-safe-install
